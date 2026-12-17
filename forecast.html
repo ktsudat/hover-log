@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-K0QRN7Y2GD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K0QRN7Y2GD');</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>
+   運行予測｜ホーバー運行記録帳
+  </title>
+<meta content="独自開発β版によるホーバークラフトの非公式運行予測。" name="description"/>
+<meta content="ホーバークラフト,運行予測,非公式,大分空港" name="keywords"/>
+<meta content="#087ca9" name="theme-color"/>
+<link href="image/fabikon.png" rel="icon" type="image/png"/>
+<link href="css/style.css" rel="stylesheet"/>
+</head>
+<body data-page="forecast.html">
+<!-- ===== 共通固定ヘッダー ===== -->
+<header class="site-header">
+<a class="logo" href="index.html">
+<img alt="" onerror="this.hidden=true" src="image/fabikon.png"/>
+<span>
+     ホーバー運行記録帳
+     <small>
+      非公式運行情報記録サイト
+     </small>
+</span>
+</a>
+<nav aria-label="上部メニュー" class="desktop-nav">
+<a data-link="index.html" href="index.html">
+     ホーム
+    </a>
+<a data-link="records.html" href="records.html">
+     運行記録
+    </a>
+<a data-link="timetable.html" href="timetable.html">
+     時刻表
+    </a>
+<a data-link="archive.html" href="archive.html">
+     時刻表アーカイブ
+    </a>
+<a data-link="fares.html" href="fares.html">運賃について</a><a data-link="bus.html" href="bus.html">
+     路線バスでのアクセス
+    </a>
+<a data-link="forecast.html" href="forecast.html">
+     運行予測
+    </a>
+<button aria-label="テーマ切替" class="theme-button" type="button">
+     ◐
+    </button>
+</nav>
+<button aria-controls="mobile-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-button" type="button">
+<span>
+</span>
+</button>
+</header>
+<nav aria-label="折りたたみメニュー" class="mobile-nav" id="mobile-nav">
+<a data-link="index.html" href="index.html">
+    ホーム
+   </a>
+<a data-link="records.html" href="records.html">
+    運行記録
+   </a>
+<a data-link="timetable.html" href="timetable.html">
+    時刻表
+   </a>
+<a data-link="archive.html" href="archive.html">
+    時刻表アーカイブ
+   </a>
+<a data-link="fares.html" href="fares.html">運賃について</a><a data-link="bus.html" href="bus.html">
+    路線バスでのアクセス
+   </a>
+<a data-link="forecast.html" href="forecast.html">
+    運行予測
+   </a>
+<button class="theme-button" type="button">
+    ◐ テーマ切替
+   </button>
+</nav>
+<!-- ===== 本文 ===== -->
+<main class="content page-content">
+<h1 class="page-title">
+    運行予測
+   </h1>
+<p class="lead">
+    管理者が独自に開発した空港アクセス便の運行予測システム（β版）の結果を掲載しています。
+   </p>
+<div hidden="" id="forecast-content"><div class="important"><h2>非公式の予測情報です</h2><p>この予報は気象予測をもとにした欠航可能性の参考情報です。正確性・完全性・将来の運航を保証するものではありません。<br/>運行予測の結果について、ホーバードライブ等の運行事業者へ問い合わせることは絶対におやめください。<br/>最新かつ正確な運航情報は公式サイトでご確認ください。</p></div>
+<section class="section"><h2>2週間予報</h2><p class="note" id="forecast-overview-date"></p><div class="card" id="pred-overview"></div></section>
+<section class="section"><h2>今日1日の運行予測</h2><div aria-label="方面切替" class="pred-tabs" role="group"><button aria-pressed="true" class="active" data-direction="airport" type="button">大分空港行</button><button aria-pressed="false" data-direction="nishioita" type="button">西大分ターミナル行</button></div><p class="note" id="forecast-date"></p><div class="card" id="pred-today"></div></section>
+<section class="section"><h2>2週間の便別詳しい運行予報</h2><p class="note" id="forecast-detail-date"></p><div class="card" id="pred-detail"></div></section>
+<section class="section forecast-history"><button aria-controls="forecast-history-panel" aria-expanded="false" class="forecast-open-original" id="forecast-history-toggle" type="button">過去の予測結果を見る ▾</button><div hidden="" id="forecast-history-panel"><p class="note">保存済みの予測HTMLを種類別・日付順に表示します。選択すると原本を別タブで開きます。</p><div aria-live="polite" id="forecast-history-list"></div></div></section></div>
+</main>
+<!-- ===== 同意するまで予測は非表示 ===== -->
+<div aria-labelledby="consent-title" aria-modal="true" class="overlay" id="forecast-consent" role="dialog">
+<div class="dialog">
+<h2 id="consent-title">
+     運行予測をご覧になる前に
+    </h2>
+<p>
+     ここに掲載する情報は、管理者が独自に開発した運行予測システム（β版）による推定結果です。正確性・完全性・将来の運航を保証しません。
+    </p>
+<p>
+<strong>
+      運行予測の結果について、ホーバードライブ等の運行事業者へ問い合わせることは絶対におやめください。
+     </strong>
+</p>
+<p>
+     最新かつ正確な運航情報は公式サイトでご確認ください。
+    </p>
+<p><strong>このページに掲載された内容やスクリーンショットを、管理者の許可なく切り取ってインターネット上に公開・転載することを禁止します。</strong></p>
+<div class="dialog-actions">
+<button class="btn" id="agree" type="button">
+      理解して同意する
+     </button>
+<a class="btn secondary" href="https://hoverdrive.jp/ja/" rel="noopener noreferrer" target="_blank">
+      公式サイトへ ↗
+     </a>
+<a class="btn secondary" href="index.html">
+      同意せず戻る
+     </a>
+</div>
+</div>
+</div>
+<!-- ===== 共通2列フッター ===== -->
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-cols">
+<section>
+<h2>
+       メニュー
+      </h2>
+<nav>
+<a data-link="index.html" href="index.html">
+        ホーム
+       </a>
+<a data-link="records.html" href="records.html">
+        運行記録
+       </a>
+<a data-link="timetable.html" href="timetable.html">
+        時刻表
+       </a>
+<a data-link="archive.html" href="archive.html">
+        時刻表アーカイブ
+       </a>
+<a data-link="fares.html" href="fares.html">運賃について</a><a data-link="bus.html" href="bus.html">
+        路線バスでのアクセス
+       </a>
+<a data-link="forecast.html" href="forecast.html">
+        運行予測
+       </a>
+</nav>
+</section>
+<section>
+<h2>
+       関連リンク
+      </h2>
+<nav>
+<a href="https://ktsudat.github.io/mierukaPJ/">
+        おおいた地域交通見える化ボード
+       </a>
+<a href="https://ktsudat.github.io/daiyaguramupj/">
+        ダイヤグラム作成ツール｜スジ屋
+       </a>
+<a href="https://ktsudat.github.io/datasitateya-PJ/">
+        アンケート数値化・分析支援ツール｜データ仕立て屋
+       </a>
+<a href="https://forms.gle/9dCNQYud5nhEsscw5">
+        お問い合わせフォーム
+       </a>
+<a href="https://hoverdrive.jp/ja/">
+        ホーバードライブ公式サイト
+       </a>
+<a href="https://www.pref.oita.jp/site/hovercraft/hovercraft-nijikoutuu.html">
+        ホーバータクシー・二次交通の公式情報（大分県）
+       </a>
+</nav>
+</section>
+<section>
+<h2>
+       ソーシャルメディア
+      </h2>
+<nav class="footer-links">
+<a href="https://x.com/oita_mieruka">
+        Twitter（X）
+       </a>
+<a href="https://www.threads.com/@oita.mierujkapj">
+        Threads
+       </a>
+<a href="https://www.instagram.com/oita.mierujkapj/">
+        Instagram
+       </a>
+<a href="https://www.youtube.com/@Oita_mierukaPJ">
+        YouTube
+       </a>
+</nav>
+</section>
+</div>
+<p class="copyright">
+     © 2026 ホーバー運行記録帳. All rights reserved.
+    </p>
+</div>
+</footer>
+<script src="js/common.js">
+</script>
+<script src="js/forecast.js">
+</script>
+</body>
+</html>

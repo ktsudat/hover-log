@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-K0QRN7Y2GD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K0QRN7Y2GD');</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>
+   時刻表アーカイブ｜ホーバー運行記録帳
+  </title>
+<meta content="過去のホーバークラフトとホーバータクシーの時刻表を保存するページ。" name="description"/>
+<meta content="ホーバークラフト,時刻表,過去,アーカイブ" name="keywords"/>
+<meta content="#087ca9" name="theme-color"/>
+<link href="image/fabikon.png" rel="icon" type="image/png"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/timetable.css" rel="stylesheet"/>
+</head>
+<body data-page="archive.html">
+<!-- ===== 共通固定ヘッダー ===== -->
+<header class="site-header">
+<a class="logo" href="index.html">
+<img alt="" onerror="this.hidden=true" src="image/fabikon.png"/>
+<span>
+     ホーバー運行記録帳
+     <small>
+      非公式運行情報記録サイト
+     </small>
+</span>
+</a>
+<nav aria-label="上部メニュー" class="desktop-nav">
+<a data-link="index.html" href="index.html">
+     ホーム
+    </a>
+<a data-link="records.html" href="records.html">
+     運行記録
+    </a>
+<a data-link="timetable.html" href="timetable.html">
+     時刻表
+    </a>
+<a data-link="archive.html" href="archive.html">
+     時刻表アーカイブ
+    </a>
+<a data-link="fares.html" href="fares.html">運賃について</a><a data-link="bus.html" href="bus.html">
+     路線バスでのアクセス
+    </a>
+<a data-link="forecast.html" href="forecast.html">
+     運行予測
+    </a>
+<button aria-label="テーマ切替" class="theme-button" type="button">
+     ◐
+    </button>
+</nav>
+<button aria-controls="mobile-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-button" type="button">
+<span>
+</span>
+</button>
+</header>
+<nav aria-label="折りたたみメニュー" class="mobile-nav" id="mobile-nav">
+<a data-link="index.html" href="index.html">
+    ホーム
+   </a>
+<a data-link="records.html" href="records.html">
+    運行記録
+   </a>
+<a data-link="timetable.html" href="timetable.html">
+    時刻表
+   </a>
+<a data-link="archive.html" href="archive.html">
+    時刻表アーカイブ
+   </a>
+<a data-link="fares.html" href="fares.html">運賃について</a><a data-link="bus.html" href="bus.html">
+    路線バスでのアクセス
+   </a>
+<a data-link="forecast.html" href="forecast.html">
+    運行予測
+   </a>
+<button class="theme-button" type="button">
+    ◐ テーマ切替
+   </button>
+</nav>
+<!-- ===== 本文 ===== -->
+<main class="content page-content">
+<h1 class="page-title">
+    時刻表アーカイブ
+   </h1>
+<p>
+    過去のホーバークラフト・ホーバータクシーの時刻表を掲載しています。
+   </p>
+<div class="tt-tabs" role="tablist">
+<button aria-selected="true" data-archive="airport" type="button">
+     大分空港行
+    </button>
+<button aria-selected="false" data-archive="nishioita" type="button">
+     西大分ターミナル行
+    </button>
+</div>
+<select aria-label="過去のダイヤを選択" id="archive-period-select" style="min-height:44px;padding:8px 12px;margin:12px 0;border:1px solid var(--b);background:var(--s);color:var(--t);font:inherit;max-width:100%">
+<option value="0">
+     2026年夏季ダイヤ（2026年4月～9月）
+    </option>
+<option value="1">
+     2025年度冬季ダイヤ（2025年12月～2026年3月）
+    </option>
+</select>
+<div class="tt-applied" id="archive-label">
+</div>
+<div class="tt-flow" id="archive-flow">
+</div>
+<section aria-label="周遊便時刻表" class="cruise-section">
+<h2>
+     周遊便時刻表
+    </h2>
+<p>
+     周遊便は毎日運航ではありません。運航日をご確認ください。
+    </p>
+<div class="tt-tabs cruise-tabs" role="tablist">
+<button aria-selected="true" data-cruise="beppu" role="tab" type="button">
+      別府湾周遊便
+     </button>
+<button aria-selected="false" data-cruise="cruise-airport" role="tab" type="button">
+      空港周遊便
+     </button>
+</div>
+<div class="tt-flow cruise-flow" id="cruise-flow">
+</div>
+</section>
+</main>
+<!-- ===== 共通2列フッター ===== -->
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-cols">
+<section>
+<h2>
+       メニュー
+      </h2>
+<nav>
+<a data-link="index.html" href="index.html">
+        ホーム
+       </a>
+<a data-link="records.html" href="records.html">
+        運行記録
+       </a>
+<a data-link="timetable.html" href="timetable.html">
+        時刻表
+       </a>
+<a data-link="archive.html" href="archive.html">
+        時刻表アーカイブ
+       </a>
+<a data-link="fares.html" href="fares.html">運賃について</a><a data-link="bus.html" href="bus.html">
+        路線バスでのアクセス
+       </a>
+<a data-link="forecast.html" href="forecast.html">
+        運行予測
+       </a>
+</nav>
+</section>
+<section>
+<h2>
+       関連リンク
+      </h2>
+<nav>
+<a href="https://ktsudat.github.io/mierukaPJ/">
+        おおいた地域交通見える化ボード
+       </a>
+<a href="https://ktsudat.github.io/daiyaguramupj/">
+        ダイヤグラム作成ツール｜スジ屋
+       </a>
+<a href="https://ktsudat.github.io/datasitateya-PJ/">
+        アンケート数値化・分析支援ツール｜データ仕立て屋
+       </a>
+<a href="https://forms.gle/9dCNQYud5nhEsscw5">
+        お問い合わせフォーム
+       </a>
+<a href="https://hoverdrive.jp/ja/">
+        ホーバードライブ公式サイト
+       </a>
+<a href="https://www.pref.oita.jp/site/hovercraft/hovercraft-nijikoutuu.html">
+        ホーバータクシー・二次交通の公式情報（大分県）
+       </a>
+</nav>
+</section>
+<section>
+<h2>
+       ソーシャルメディア
+      </h2>
+<nav class="footer-links">
+<a href="https://x.com/oita_mieruka">
+        Twitter（X）
+       </a>
+<a href="https://www.threads.com/@oita.mierujkapj">
+        Threads
+       </a>
+<a href="https://www.instagram.com/oita.mierujkapj/">
+        Instagram
+       </a>
+<a href="https://www.youtube.com/@Oita_mierukaPJ">
+        YouTube
+       </a>
+</nav>
+</section>
+</div>
+<p class="copyright">
+     © 2026 ホーバー運行記録帳. All rights reserved.
+    </p>
+</div>
+</footer>
+<script src="js/common.js">
+</script>
+<script>
+   /* ★過去の時刻表を登録します。実データ以外の時刻は入力しないでください。
+ * 例: { name:'過去ダイヤ', period:'開始日～終了日', services:{hover_to_airport:[],...} }
+ * HTMLの<script>内に置きたい場合は、この内容をarchive.htmlへ移動できます。
+ */
+const ARCHIVE = [
+  {
+    name: '2026年夏季ダイヤ',
+    period: '2026年4月～9月',
+    services: {
+      hover_to_airport: [
+        { dep: '08:55', arr: '09:30' },
+        { dep: '10:40', arr: '11:15' },
+        { dep: '12:00', arr: '12:35' },
+        { dep: '15:40', arr: '16:15' },
+        { dep: '16:35', arr: '17:10' },
+        { dep: '18:10', arr: '18:50', note: '金曜日のみ運休（原文に誤記あり）' },
+      ],
+      hover_to_nishioita: [
+        { dep: '10:15', arr: '10:50' },
+        { dep: '12:05', arr: '12:40' },
+        { dep: '14:25', arr: '15:00' },
+        { dep: '16:55', arr: '17:30' },
+        { dep: '17:45', arr: '18:20' },
+        { dep: '19:30', arr: '20:10', note: '金曜日のみ運休' },
+      ],
+      taxi_to_nishioita: [
+        { dep: '08:25', arr: '08:35' },
+        { dep: '10:10', arr: '10:20' },
+        { dep: '11:30', arr: '11:40' },
+        { dep: '15:10', arr: '15:20' },
+        { dep: '16:05', arr: '16:15' },
+      ],
+      taxi_from_nishioita: [
+        { dep: '10:55', arr: '11:05' },
+        { dep: '12:45', arr: '12:55' },
+        { dep: '15:05', arr: '15:15' },
+        { dep: '17:35', arr: '17:45' },
+        { dep: '18:25', arr: '18:35' },
+      ],
+    }
+  },
+  {
+    name: '2025年度冬季ダイヤ',
+    period: '2025年12月～2026年3月',
+    services: {
+      hover_to_airport: [
+        { dep: '08:40', arr: '09:20' },
+        { dep: '10:20', arr: '11:00' },
+        { dep: '11:40', arr: '12:20' },
+        { dep: '15:35', arr: '16:15' },
+      ],
+      hover_to_nishioita: [
+        { dep: '10:10', arr: '10:50' },
+        { dep: '11:40', arr: '12:20', note: '休日のみ運転' },
+        { dep: '12:00', arr: '12:40', note: '平日のみ運転' },
+        { dep: '14:20', arr: '15:00' },
+        { dep: '16:55', arr: '17:35' },
+      ],
+      taxi_to_nishioita: [
+        { dep: '08:10', arr: '08:20' },
+        { dep: '09:50', arr: '10:00' },
+        { dep: '11:10', arr: '11:20' },
+        { dep: '15:05', arr: '15:15' },
+      ],
+      taxi_from_nishioita: [
+        { dep: '10:55', arr: '11:05' },
+        { dep: '12:25', arr: '12:35', note: '休日のみ運転' },
+        { dep: '12:45', arr: '12:55', note: '平日のみ運転' },
+        { dep: '15:05', arr: '15:15' },
+        { dep: '17:40', arr: '17:50' },
+      ],
+    }
+  },
+];
+
+/* 周遊便アーカイブ。提供された時刻のみ。料金と装飾CSSは収録しない。 */
+const CRUISE_ARCHIVE = {
+  0: {
+    beppu: {
+      taxi_before: [{dep:'13:00',arr:'13:10',note:'休日のみ運転'}],
+      hover: [{dep:'13:30',arr:'14:00',note:'休日のみ運転'}],
+      taxi_after: [{dep:'14:05',arr:'14:15',note:'休日のみ運転'}]
+    },
+    airport: { hover:[{dep:'13:15',arr:'13:45',note:'土曜のみ運転'}],taxi_before:[],taxi_after:[] }
+  },
+  1: {
+    beppu: {
+      taxi_before:[{dep:'12:30',arr:'12:40',note:'休日のみ運転'}],
+      hover:[{dep:'13:00',arr:'13:30',note:'休日のみ運転'}],
+      taxi_after:[{dep:'13:35',arr:'13:45',note:'休日のみ運転'}]
+    },
+    airport: { hover:[],taxi_before:[],taxi_after:[] }
+  }
+};
+/* 2026夏季の金曜日のみ運転する別府湾周遊便（別枠の時間帯） */
+CRUISE_ARCHIVE[0].beppu.friday = {
+  taxi_before:[{dep:'19:15',arr:'19:25',note:'金曜日のみ運転'}],
+  hover:[{dep:'19:45',arr:'20:15',note:'金曜日のみ運転'}],
+  taxi_after:[{dep:'20:20',arr:'20:30',note:'金曜日のみ運転'}]
+};
+let archiveDirection = 'airport';
+let cruiseArchiveDirection = 'beppu';
+let archiveIndex = 0;
+const escapeArchive = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderArchive() {
+  const data = ARCHIVE[archiveIndex];
+  document.getElementById('archive-label').textContent = data ? `${data.name} / ${data.period}` : '過去の時刻表は未登録です';
+  document.querySelectorAll('.cruise-friday').forEach(x=>x.remove());
+  const flow = document.getElementById('cruise-flow');
+  if (true) {
+    const type = cruiseArchiveDirection === 'beppu' ? 'beppu' : 'airport';
+    const cruiseData = CRUISE_ARCHIVE[archiveIndex]?.[type];
+    const stop = type === 'beppu' ? '西大分ターミナル' : '大分空港';
+    const cols = type === 'beppu' ? [
+      ['ホーバータクシー', '大分駅南口',stop,cruiseData.taxi_before],
+      ['ホーバークラフト',stop,stop,cruiseData.hover],
+      ['ホーバータクシー',stop,'大分駅南口',cruiseData.taxi_after.filter(r=>!r.before)]
+    ] : [['ホーバークラフト',stop,stop,cruiseData.hover]];
+    flow.innerHTML = cols.map(([title,from,to,rows],i) => (i?'<div class="tt-arrow" aria-hidden="true">▶</div>':'') +
+      `<div class="tt-service-wrap"><h2 class="tt-service-name ${title.includes('タクシー')?'taxi':''}">${title}</h2><section class="tt-col ${title.includes('タクシー')?'taxi':''}"><header><strong>${type==='beppu'?'別府湾周遊便':'空港周遊便'}</strong></header><div class="tt-row heading"><span><span class="tt-stop-label">${from}</span> <small class="tt-action">発</small></span><span><span class="tt-stop-label">${to}</span> <small class="tt-action">着</small></span></div>` +
+      (rows.length?rows.map(r=>`<div class="tt-row"><span class="tt-time">${r.dep}</span><span class="tt-time tt-arr">${r.arr}</span>${r.note?`<small class="tt-note">${r.note}</small>`:''}</div>`).join(''):'<div class="tt-empty">登録された便はありません</div>') + '</section></div>').join('');
+    if (type==='beppu' && cruiseData.friday) {
+      const extra = document.createElement('div');extra.className='cruise-friday';
+      extra.innerHTML='<h3>金曜日のみ運転</h3><div class="tt-flow cruise-flow">'+
+        [['ホーバータクシー','大分駅南口',stop,cruiseData.friday.taxi_before],['ホーバークラフト',stop,stop,cruiseData.friday.hover],['ホーバータクシー',stop,'大分駅南口',cruiseData.friday.taxi_after]].map(([title,from,to,rows],i)=>(i?'<div class="tt-arrow">▶</div>':'')+`<div class="tt-service-wrap"><h2 class="tt-service-name ${title.includes('タクシー')?'taxi':''}">${title}</h2><section class="tt-col ${title.includes('タクシー')?'taxi':''}"><header>${from} → ${to}</header><div class="tt-row heading"><span>${from} 発</span><span>${to} 着</span></div>`+rows.map(r=>`<div class="tt-row"><span class="tt-time">${r.dep}</span><span class="tt-time tt-arr">${r.arr}</span><small class="tt-note">${r.note}</small></div>`).join('')+'</section></div>').join('')+'</div>';
+      flow.after(extra);
+    }
+  }
+  const accessFlow = document.getElementById('archive-flow');
+  const entries = archiveDirection === 'airport' ? [
+    ['taxi_to_nishioita','ホーバータクシー 西大分ターミナル行'],
+    ['hover_to_airport','ホーバークラフト 大分空港行']
+  ] : [
+    ['hover_to_nishioita','ホーバークラフト 西大分ターミナル行'],
+    ['taxi_from_nishioita','ホーバータクシー 大分市内側行']
+  ];
+  accessFlow.innerHTML = entries.map(([key,title],i)=>{
+    const rows=data?.services?.[key]||[];
+    const from=key==='hover_to_airport'?'西大分ターミナル':key==='hover_to_nishioita'?'大分空港':key==='taxi_to_nishioita'?'大分駅南口':'西大分ターミナル';
+    const to=key==='hover_to_airport'?'大分空港':key==='hover_to_nishioita'?'西大分ターミナル':key==='taxi_to_nishioita'?'西大分ターミナル':'大分駅南口';
+    const taxi=key.startsWith('taxi');
+    return (i?'<div class="tt-arrow" aria-hidden="true">▶</div>':'')+`<div class="tt-service-wrap"><h2 class="tt-service-name ${taxi?'taxi':''}">${taxi?'ホーバータクシー':'ホーバークラフト'}</h2><section class="tt-col ${taxi?'taxi':''}"><header><strong>${escapeArchive(title.replace('ホーバータクシー','').replace('ホーバークラフト','').trim())}</strong></header><div class="tt-row heading"><span><span class="tt-stop-label">${from}</span> <small class="tt-action">発</small></span><span><span class="tt-stop-label">${to}</span> <small class="tt-action">着</small></span></div>`+(rows.length?rows.map(r=>`<div class="tt-row"><span class="tt-time">${escapeArchive(r.dep)}</span><span class="tt-time tt-arr">${escapeArchive(r.arr)}</span>${r.note?`<small class="tt-note">${escapeArchive(r.note)}</small>`:''}</div>`).join(''):'<div class="tt-empty">登録された便はありません</div>')+'</section></div>';
+  }).join('');
+}
+document.querySelectorAll('[data-archive]').forEach(b => b.addEventListener('click', () => {
+  archiveDirection = b.dataset.archive;
+  document.querySelectorAll('[data-archive]').forEach(x => x.setAttribute('aria-selected',String(x===b)));
+  renderArchive();
+}));
+renderArchive();
+  
+document.getElementById('archive-period-select').addEventListener('change',e=>{archiveIndex=Number(e.target.value);renderArchive();});
+  // 周遊便専用ボタン。空港アクセス便の表示状態を変えません。
+document.querySelectorAll('[data-cruise]').forEach(b=>b.addEventListener('click',()=>{
+  cruiseArchiveDirection=b.dataset.cruise;
+  document.querySelectorAll('[data-cruise]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  renderArchive();
+}));
+  
+// Archive: all stored cruise trips, regardless of today's weekday.
+  </script>
+</body>
+</html>

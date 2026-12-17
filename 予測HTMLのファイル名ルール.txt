@@ -1,0 +1,9 @@
+予測HTMLのファイル名ルール
+
+V21では次の4種類を登録してください。
+
+フォルダー	内容			ファイル名
+today/		大分空港行の当日予測	YYYYMMDD大分空港行today.html
+today/		西大分行の当日予測	YYYYMMDD西大分行today.html
+2week/		2週間予報		YYYYMMDD2week.html
+2week+/		2週間の便別詳細予報	YYYYMMDD2week+.html

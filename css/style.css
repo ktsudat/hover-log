@@ -1,0 +1,281 @@
+/* ホーバー運行記録帳 / 共通レイアウト。データ仕立て屋の構成を参考にしています。 */
+:root {
+  --p: #087ca9; /* メインカラー: 濃い水色 */
+  --ps: #e8f4f9; /* 淡い水色 */
+  --bg: #f7f8fa; /* 背景 */
+  --s: #ffffff; /* カード */
+  --t: #202124; /* 本文 */
+  --m: #63717b; /* 補助文字 */
+  --b: #dce3e8; /* 境界線 */
+  --shadow: 0 10px 30px rgba(20,60,80,.08);
+  --red: #c8102e;
+  --hover: #0b5ec7;
+  --taxi: #8a5a12;
+}
+[data-theme="dark"] {
+  --p: #72c5e9;
+  --ps: #243b47;
+  --bg: #151b20;
+  --s: #202b32;
+  --t: #f0f4f6;
+  --m: #b1bec7;
+  --b: #42545e;
+  --shadow: 0 10px 30px #0004;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--t); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; line-height: 1.7; }
+a { color: var(--p); }
+button { font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--p); outline-offset: 3px; }
+.site-header { position: fixed; inset: 0 0 auto; height: 72px; z-index: 100; padding: 0 3%; display: flex; align-items: center; justify-content: space-between; background: var(--s); border-bottom: 2px solid var(--p); }
+.logo { display: flex; gap: 9px; align-items: center; color: var(--p); font-weight: 850; text-decoration: none; font-size: 17px; }
+.logo img { width: 36px; height: 36px; object-fit: contain; }
+.logo small { display: block; font-size: 11px; font-weight: 500; color: var(--m); line-height: 1.3; }
+.desktop-nav { display: flex; align-items: center; gap: clamp(8px,1.4vw,20px); }
+.desktop-nav a { color: var(--t); text-decoration: none; font-size: 13px; font-weight: 700; padding: 23px 0 18px; border-bottom: 3px solid transparent; white-space: nowrap; }
+.desktop-nav a[aria-current="page"] { color: var(--p); border-color: var(--p); }
+.theme-button { min-width: 42px; min-height: 42px; background: var(--ps); color: var(--p); border: 1px solid var(--b); border-radius: 4px; }
+.menu-button { display: none; min-width: 44px; min-height: 44px; background: transparent; border: 0; color: var(--p); font-size: 26px; }
+.mobile-nav { display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 90; padding: 12px 20px; background: var(--s); box-shadow: var(--shadow); border-bottom: 2px solid var(--p); }
+.mobile-nav.open { display: grid; gap: 3px; }
+.mobile-nav a { color: var(--t); padding: 11px; text-decoration: none; font-weight: 700; }
+.mobile-nav a[aria-current="page"] { background: var(--ps); color: var(--p); }
+/* オープニングはホームのHTMLにのみ存在。約1秒の登場、0.65秒の退場。 */
+.splash { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: var(--bg); transition: transform .65s ease, opacity .65s ease; }
+.splash.is-ending { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.splash-copy { font-size: clamp(25px,5vw,42px); color: var(--p); font-weight: 850; animation: rise 1s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.cover { margin-top: 72px; width: 100%; aspect-ratio: 16/9; background: var(--ps); }
+.cover img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.cover.no-image { min-height: 220px; }
+.content { width: min(94%, 1480px); margin: auto; padding: 38px 0 70px; }
+.page-content { padding-top: 116px; }
+.page-title { font-size: clamp(30px,3.4vw,44px); line-height: 1.3; margin: 0 0 22px; font-weight: 850; }
+.section { margin: 38px 0; }
+.section h2 { font-size: clamp(23px,2.6vw,31px); border-left: 5px solid var(--p); padding-left: 13px; line-height: 1.35; }
+.lead { font-size: clamp(16px,1.5vw,19px); max-width: 1000px; }
+.important { background: var(--ps); border: 2px solid var(--p); border-left: 9px solid var(--p); padding: clamp(18px,3vw,32px); margin: 25px 0; box-shadow: var(--shadow); }
+.important h2 { font-size: clamp(23px,2.5vw,31px); margin: 0 0 12px; color: var(--p); }
+.important p { font-size: clamp(16px,1.5vw,19px); font-weight: 650; margin: 0; }
+.card { padding: 24px; background: var(--s); border: 1px solid var(--b); border-radius: 4px; }
+.cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.card h3 { margin: 0 0 8px; font-size: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; background: var(--p); color: #fff; border: 1px solid var(--p); border-radius: 4px; font-weight: 750; text-decoration: none; }
+.btn.secondary { background: var(--s); color: var(--p); }
+.faq details { padding: 16px 20px; background: var(--s); border: 1px solid var(--b); margin: 8px 0; }
+.faq summary { font-weight: 750; cursor: pointer; }
+.iframe-record { width: 100%; min-height: 680px; border: 1px solid var(--b); }
+.map { width: 100%; height: 450px; border: 0; }
+.note { color: var(--m); font-size: 13px; }
+.site-footer { background: #eceeef; color: #202124; padding: 48px 3% 24px; }
+.footer-inner { width: min(94%,1480px); margin: auto; }
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+.footer-cols h2 { font-size: 20px; border-bottom: 3px solid #087ca9; display: inline-block; }
+.footer-cols nav { display: grid; gap: 9px; }
+.footer-cols a { color: #202124; text-decoration: none; }
+.copyright { margin-top: 38px; padding-top: 18px; border-top: 1px solid #d0d6d8; text-align: center; color: #626b71; font-size: 12px; }
+[data-theme="dark"] .site-footer { background: var(--s); color: var(--t); }
+[data-theme="dark"] .footer-cols a { color: var(--t); }
+.overlay { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #071e2bdc; padding: 16px; }
+.dialog { background: var(--s); color: var(--t); border: 1px solid var(--b); padding: clamp(20px,3vw,36px); width: min(100%,600px); max-height: 90dvh; overflow: auto; border-radius: 4px; }
+.dialog h2 { font-size: 26px; margin: 0 0 12px; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.pred-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+.pred-tabs button { min-height: 46px; border: 1px solid var(--b); background: var(--s); color: var(--t); padding: 9px 15px; }
+.pred-tabs button.active { background: var(--p); color: #fff; }
+.pred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.pred-grid iframe { width: 100%; height: 600px; border: 1px solid var(--b); }
+[hidden] { display: none !important; }
+@media (max-width: 1050px) {
+  .desktop-nav { display: none; }
+  .menu-button { display: block; }
+}
+@media (max-width: 700px) {
+  .site-header { height: 64px; padding: 0 14px; }
+  .logo { font-size: 15px; }
+  .logo small { font-size: 10px; }
+  .mobile-nav { top: 64px; }
+  .cover { margin-top: 64px; }
+  .content { width: calc(100% - 30px); padding: 28px 0 50px; }
+  .page-content { padding-top: 99px; }
+  .cards, .footer-cols, .pred-grid { grid-template-columns: 1fr; }
+  .site-footer { padding: 32px 15px; }
+  .footer-inner { width: 100%; }
+  .map { height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* V5: タイトルコールとプロジェクトカルーセル */
+.splash-inner { width: min(90%, 620px); text-align: center; }
+.splash-title { color: var(--p); font-size: clamp(28px,5vw,46px); font-weight: 850; letter-spacing: .08em; animation: titleAppear 1s ease both; }
+.splash-line { width: 0; height: 3px; margin: 15px auto 0; background: var(--p); animation: lineExtend .85s ease .35s forwards; }
+@keyframes titleAppear { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes lineExtend { to { width:100%; } }
+.project-carousel { overflow:hidden; background:var(--s); border:1px solid var(--b); border-radius:4px; }
+.project-track { display:flex; transition:transform .7s ease; }
+.project-slide { flex:0 0 100%; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; padding:clamp(18px,3vw,36px); }
+.project-slide img { width:100%; aspect-ratio:16/9; object-fit:contain; background:var(--ps); }
+.project-slide h3 { font-size:clamp(20px,2.5vw,28px); margin:0 0 12px; }
+.project-controls { display:flex; align-items:center; justify-content:center; gap:14px; padding:0 0 20px; }
+.project-controls button { min-width:44px; min-height:44px; border:1px solid var(--b); border-radius:4px; background:var(--s); color:var(--p); font-size:25px; }
+.project-dots { display:flex; gap:8px; }
+.project-dots button { width:14px; height:14px; min-width:14px; min-height:14px; border-radius:50%; padding:0; background:var(--b); }
+.project-dots button[aria-current="true"] { background:var(--p); }
+.footer-cols { grid-template-columns:repeat(3,minmax(0,1fr)); gap:42px; }
+@media(max-width:700px) { .project-slide,.footer-cols { grid-template-columns:1fr; } }
+
+/* ===== V6: タイトルコールと操作フィードバック ===== */
+.splash-line {
+  width: 0;
+  transform-origin: center;
+  animation: lineExtend 1.05s cubic-bezier(.2,.8,.2,1) 0s forwards;
+}
+.splash-subtitle {
+  margin-top: 14px;
+  color: var(--p);
+  font-size: clamp(13px, 1.6vw, 19px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  opacity: 0;
+  animation: subtitleReveal .6s ease .5s forwards;
+}
+@keyframes subtitleReveal {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.desktop-nav a, .mobile-nav a, .footer-links a, .btn, .theme-button, .menu-button {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.desktop-nav a:hover, .desktop-nav a:focus-visible {
+  color: var(--p);
+  background: var(--ps);
+}
+.mobile-nav a:hover, .mobile-nav a:focus-visible,
+.footer-links a:hover, .footer-links a:focus-visible {
+  color: var(--p);
+  background: var(--ps);
+}
+.desktop-nav a:active, .mobile-nav a:active, .footer-links a:active,
+.btn:active, .theme-button:active, .menu-button:active {
+  background: var(--p);
+  color: #fff;
+}
+.btn:hover, .theme-button:hover, .menu-button:hover { filter: brightness(.92); }
+.desktop-nav a, .mobile-nav a, .footer-links a { border-radius: 3px; }
+.desktop-nav a { padding-left: 6px; padding-right: 6px; }
+.footer-links a { padding: 3px 5px; }
+
+/* V9: カード全体をリンクにしても本文の見た目を維持 */
+.project-slide.project-clickable, .project-slide.project-clickable:visited {
+  color: var(--t); text-decoration: none;
+}
+.project-slide.project-clickable h3, .project-slide.project-clickable p {
+  color: var(--t); text-decoration: none;
+}
+.project-slide.project-clickable:hover { background: var(--ps); }
+.project-slide.project-clickable:focus-visible { outline: 3px solid var(--p); outline-offset: -3px; }
+
+/* Mobile menu icon, same existing colors. */
+.menu-button { position:relative; font-size:0; width:44px; height:44px; }
+.menu-button::before,.menu-button::after,.menu-button span { content:''; position:absolute; left:10px; width:24px; height:2px; background:var(--p); transition:transform .22s,top .22s,opacity .22s; }
+.menu-button::before { top:14px; }.menu-button::after { top:29px; }
+.menu-button span { top:21px; }
+.menu-button.is-open::before { top:21px; transform:rotate(45deg); }
+.menu-button.is-open::after { top:21px; transform:rotate(-45deg); }
+.menu-button.is-open span { opacity:0; }
+
+/* Forecast embeds: fit exported fixed-width HTML to available page width */
+body[data-page="forecast.html"] .page-content{max-width:1560px;width:calc(100% - 36px);margin-left:auto;margin-right:auto;}
+body[data-page="forecast.html"] #forecast-content>.section{margin:30px 0 40px;}
+body[data-page="forecast.html"] .forecast-frame-wrap{position:relative;width:100%;overflow:hidden;min-height:1px;}
+body[data-page="forecast.html"] .forecast-embedded{display:block;position:absolute;left:0;top:0;border:0;max-width:none;transform-origin:top left;overflow:hidden;}
+body[data-page="forecast.html"] #pred-overview,body[data-page="forecast.html"] #pred-today,body[data-page="forecast.html"] #pred-detail{padding:16px;overflow:hidden;}
+body[data-page="forecast.html"] .pred-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0;}
+body[data-page="forecast.html"] .pred-tabs button{min-height:54px;padding:13px 30px;border:1px solid #087ca9;border-radius:14px;font-size:17px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,transform .2s;}
+body[data-page="forecast.html"] .pred-tabs button:hover{transform:translateY(-1px);}
+body[data-page="forecast.html"] .pred-tabs button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px;}
+@media(max-width:650px){body[data-page="forecast.html"] .page-content{width:calc(100% - 20px);}body[data-page="forecast.html"] .pred-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;}body[data-page="forecast.html"] .pred-tabs button{font-size:14px;padding:12px 7px;min-height:56px;border-radius:12px;}body[data-page="forecast.html"] #pred-overview,body[data-page="forecast.html"] #pred-today,body[data-page="forecast.html"] #pred-detail{padding:8px;}}
+
+body[data-page="forecast.html"] .pred-tabs button{border-radius:6px;}
+body[data-page="forecast.html"] .forecast-open-original{display:inline-block;padding:8px 12px;border:1px solid #087ca9;border-radius:5px;font-weight:700;text-decoration:none;color:#087ca9;background:transparent;}
+body[data-page="forecast.html"] .forecast-open-original:hover{background:#e6f5fc;}
+@media(max-width:650px){body[data-page="forecast.html"] .pred-tabs button{border-radius:5px;}body[data-page="forecast.html"] .forecast-open-original{display:block;width:max-content;max-width:100%;margin-top:8px;}}
+
+/* Forecast v25: centered native-width embeds without internal scrolling */
+body[data-page="forecast.html"] #pred-overview,body[data-page="forecast.html"] #pred-today,body[data-page="forecast.html"] #pred-detail{max-width:1240px;margin-inline:auto;padding:10px;}
+body[data-page="forecast.html"] .forecast-frame-wrap{max-width:1200px;margin:0 auto;overflow:hidden;}
+body[data-page="forecast.html"] .forecast-embedded{overflow:hidden;scrollbar-width:none;}
+body[data-page="forecast.html"] .pred-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:12px;}
+body[data-page="forecast.html"] .pred-tabs button{width:100%;min-height:60px;border-radius:5px;padding:13px 12px;font-size:17px;}
+@media(max-width:650px){body[data-page="forecast.html"] .pred-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}body[data-page="forecast.html"] .pred-tabs button{min-height:58px;font-size:14px;}body[data-page="forecast.html"] #pred-overview,body[data-page="forecast.html"] #pred-today,body[data-page="forecast.html"] #pred-detail{padding:4px;}}
+
+/* Forecast v26: unified content alignment and background */
+body[data-page="forecast.html"]{background:#f2f8ff;}
+body[data-page="forecast.html"] main.page-content{background:#f2f8ff;}
+body[data-page="forecast.html"] #forecast-content>.section{max-width:1240px;margin:32px auto 40px;}
+body[data-page="forecast.html"] #forecast-content>.section>h2,
+body[data-page="forecast.html"] #forecast-content>.section>.note,
+body[data-page="forecast.html"] #forecast-content>.section>.pred-tabs{margin-left:0;margin-right:0;}
+body[data-page="forecast.html"] #pred-overview,
+body[data-page="forecast.html"] #pred-today,
+body[data-page="forecast.html"] #pred-detail{background:#f2f8ff;border-color:#d2e4f5;box-shadow:none;}
+body[data-page="forecast.html"] .forecast-open-original{border-radius:5px;}
+
+/* V27: forecast page dark mode only; preserve light-mode embed background. */
+html[data-theme="dark"] body[data-page="forecast.html"],
+html[data-theme="dark"] body[data-page="forecast.html"] main.page-content{background:var(--bg);color:var(--t);}
+html[data-theme="dark"] body[data-page="forecast.html"] .page-title,
+html[data-theme="dark"] body[data-page="forecast.html"] .lead,
+html[data-theme="dark"] body[data-page="forecast.html"] #forecast-content>.section>h2,
+html[data-theme="dark"] body[data-page="forecast.html"] #forecast-content>.section>.note{color:var(--t);}
+html[data-theme="dark"] body[data-page="forecast.html"] #pred-overview,
+html[data-theme="dark"] body[data-page="forecast.html"] #pred-today,
+html[data-theme="dark"] body[data-page="forecast.html"] #pred-detail{background:var(--s);border-color:var(--b);color:var(--t);}
+html[data-theme="dark"] body[data-page="forecast.html"] .forecast-open-original{color:#b6e7ff;border-color:#72c5e9;background:#243b47;}
+html[data-theme="dark"] body[data-page="forecast.html"] .forecast-open-original:hover{background:#315568;}
+
+/* V28: 過去の予測一覧（運行予測ページのみ） */
+body[data-page="forecast.html"] .forecast-history{max-width:1240px;margin:32px auto 40px;}
+body[data-page="forecast.html"] #forecast-history-toggle{font-size:1rem;padding:13px 22px;cursor:pointer;}
+body[data-page="forecast.html"] #forecast-history-panel{margin-top:18px;}
+body[data-page="forecast.html"] .forecast-history-group{margin:18px 0;padding:18px 22px;border:1px solid var(--line,#cddce8);border-radius:7px;background:var(--card,#fff);color:var(--t,#172c42);}
+body[data-page="forecast.html"] .forecast-history-group h3{margin:0 0 12px;font-size:1.05rem;}
+body[data-page="forecast.html"] .forecast-history-group ul{margin:0;padding-left:22px;display:grid;gap:9px;}
+body[data-page="forecast.html"] .forecast-history-group a{color:#087ca9;overflow-wrap:anywhere;}
+html[data-theme="dark"] body[data-page="forecast.html"] .forecast-history-group a{color:#9bdcff;}
+
+/* V29: 春日浦経由のアクセス経路。路線バスページのみ */
+body[data-page="bus.html"] .bus-route-guide{margin:24px 0 30px;padding:22px;border:1px solid var(--line,#cbd9e6);border-radius:9px;background:var(--card,#fff);color:var(--t,#203044);}
+body[data-page="bus.html"] .bus-route-guide h2{font-size:1.15rem;margin:0 0 22px;}
+body[data-page="bus.html"] .bus-route-flow{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+body[data-page="bus.html"] .bus-route-stop{display:flex;align-items:center;gap:9px;min-width:0;font-size:1rem;}
+body[data-page="bus.html"] .bus-route-dot{color:#087ca9;font-size:1.1rem;}
+body[data-page="bus.html"] .bus-route-leg{display:flex;align-items:center;gap:10px;flex:1;justify-content:center;min-width:90px;color:#087ca9;font-weight:700;}
+body[data-page="bus.html"] .bus-route-leg small{font-size:.82rem;line-height:1.5;color:var(--t,#203044);}
+@media(max-width:720px){body[data-page="bus.html"] .bus-route-flow{flex-direction:column;align-items:stretch;gap:4px;}body[data-page="bus.html"] .bus-route-stop{padding:8px 0;}body[data-page="bus.html"] .bus-route-leg{justify-content:flex-start;padding-left:15px;min-height:52px;}body[data-page="bus.html"] .bus-route-leg>span{transform:rotate(90deg);}}
+
+/* 運賃について：このページ専用 */
+body[data-page="fares.html"] .fare-asof{font-size:.9rem;color:var(--muted,#5b7083);margin:12px 0 22px;}
+body[data-page="fares.html"] .fare-warning{margin:20px 0 36px;padding:22px 26px;}
+body[data-page="fares.html"] .fare-warning h2{margin:0 0 10px;font-size:1.25rem;}
+body[data-page="fares.html"] .fare-warning a{font-weight:700;}
+body[data-page="fares.html"] .fare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0;}
+body[data-page="fares.html"] .fare-card{text-align:center;padding:30px 18px;}
+body[data-page="fares.html"] .fare-card h3{margin:0 0 12px;}
+body[data-page="fares.html"] .fare-price{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:850;color:var(--p);margin:8px 0;line-height:1.2;}
+body[data-page="fares.html"] .fare-price span{font-size:.42em;margin-left:4px;}
+body[data-page="fares.html"] .fare-discount{background:var(--ps);padding:14px;border-radius:5px;margin-top:18px;}
+body[data-page="fares.html"] .fare-discount strong{font-size:1.25rem;display:block;margin-top:5px;}
+body[data-page="fares.html"] .fare-note{font-size:.9rem;line-height:1.8;margin:16px 0;}
+body[data-page="fares.html"] .fare-feature{padding:26px;margin:18px 0;}
+body[data-page="fares.html"] .fare-feature-label{font-weight:700;}
+body[data-page="fares.html"] .fare-splits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;}
+body[data-page="fares.html"] .fare-splits>div{background:var(--ps);padding:16px 8px;text-align:center;border-radius:5px;}
+body[data-page="fares.html"] .fare-splits strong,body[data-page="fares.html"] .fare-splits span{display:block;}
+body[data-page="fares.html"] .fare-splits span{margin-top:6px;font-weight:750;}
+body[data-page="fares.html"] .fare-links{display:flex;gap:12px;flex-wrap:wrap;}
+@media(max-width:650px){body[data-page="fares.html"] .fare-grid{grid-template-columns:1fr;}body[data-page="fares.html"] .fare-splits{grid-template-columns:1fr;}body[data-page="fares.html"] .fare-links .btn{width:100%;}}

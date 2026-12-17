@@ -1,0 +1,111 @@
+/* 時刻表専用。添付のレイアウト案に合わせ、発着見出しと次発札を拡大。 */
+.tt-head { background: var(--p); color: #fff; padding: 18px 22px; border-radius: 4px; }
+.tt-head h2 { font-size: clamp(20px,2.5vw,29px); margin: 0; }
+.tt-head p { margin: 3px 0 0; font-size: 13px; }
+.led-board { background: #000; color: #fff; border: 4px solid #292929; border-radius: 6px; padding: 14px; margin-top: 18px; }
+.led-clock { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #333; padding-bottom: 9px; margin-bottom: 10px; gap: 8px; }
+.led-clock strong { font-size: clamp(20px,2.8vw,28px); font-variant-numeric: tabular-nums; }
+.led-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.led { background: #050505; border: 1px solid #333; border-radius: 4px; padding: 10px; min-width: 0; }
+.led-title { display: flex; align-items: center; gap: 9px; font-size: clamp(21px,2.8vw,31px); font-weight: 800; }
+.led-badge { background: #0b5ec7; color: #fff; font-size: 14px; padding: 2px 8px; white-space: nowrap; border-radius: 3px; }
+.led-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.led-time { font-size: clamp(44px,6vw,64px); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.led-arr { font-size: clamp(18px,2.5vw,24px); }
+.led-count { font-size: clamp(20px,2.7vw,28px); color: #38d27a; font-weight: 800; margin-left: auto; }
+.led-next { font-size: clamp(16px,2vw,20px); border-top: 1px solid #333; margin-top: 8px; padding-top: 6px; }
+.led-message { font-size: clamp(18px,2.4vw,24px); font-weight: 750; margin: 12px 0; }
+.led-message small { display: block; font-size: 15px; font-weight: 400; }
+.tt-tabs { display: flex; gap: 8px; margin: 20px 0 12px; }
+.tt-tabs button { flex: 1; min-height: 48px; padding: 10px; border: 1px solid var(--b); background: var(--s); color: var(--t); font-size: clamp(15px,2vw,19px); font-weight: 800; border-radius: 4px; }
+.tt-tabs button[aria-selected="true"] { background: var(--p); color: #fff; border-color: var(--p); }
+.tt-applied { padding: 10px 0; font-size: 15px; color: var(--m); }
+.tt-flow { display: grid; grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr); gap: 4px; align-items: start; }
+.tt-flow.single { grid-template-columns: 1fr; }
+.tt-arrow { align-self: center; text-align: center; font-size: 18px; }
+.tt-col { min-width: 0; border: 1px solid var(--b); background: var(--s); border-radius: 4px; overflow: hidden; }
+.tt-col header { background: #0b5ec7; color: #fff; padding: 10px; min-height: 86px; }
+.tt-col.taxi header { background: #8a5a12; }
+.tt-col header strong { display: block; font-size: clamp(14px,2vw,19px); line-height: 1.35; }
+.tt-col header small { display: block; font-size: clamp(11px,1.3vw,13px); line-height: 1.4; }
+.tt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-items: center; padding: 10px; border-bottom: 1px solid var(--b); font-variant-numeric: tabular-nums; }
+.tt-row.heading { background: var(--ps); font-size: clamp(15px,1.7vw,18px); font-weight: 850; padding: 8px 10px; }
+.tt-row.past { opacity: .35; }
+.tt-row.next { background: #fbe9ec; border-left: 4px solid #c8102e; }
+.tt-time { font-size: clamp(20px,3vw,32px); font-weight: 800; white-space: nowrap; letter-spacing: -.04em; }
+.tt-arr { color: #6b747b; }
+.tt-chip { grid-column: 1/-1; display: inline-block; width: max-content; background: #c8102e; color: #fff; font-size: clamp(14px,1.6vw,17px); font-weight: 850; padding: 1px 7px; border-radius: 3px; }
+.tt-note { grid-column: 1/-1; font-size: 12px; }
+.tt-empty { padding: 20px 10px; font-size: 15px; }
+[data-theme="dark"] .tt-row.next { background: #4a2930; }
+[data-theme="dark"] .tt-arr { color: #b1bec7; }
+@media (max-width: 759px) {
+  .led-grid { grid-template-columns: 1fr; }
+  .tt-flow { grid-template-columns: minmax(0,1fr) 12px minmax(0,1fr); gap: 2px; }
+  .tt-arrow { font-size: 12px; }
+  .tt-col header { padding: 8px 5px; min-height: 96px; }
+  .tt-row { padding: 8px 3px; gap: 2px; }
+  .tt-row.heading { padding: 7px 4px; }
+  .tt-time { font-size: clamp(20px,5.2vw,28px); }
+  .tt-chip { font-size: 14px; }
+}
+
+/* V5: 大きな現在時刻、サービス名を枠外に、発着場所を明記 */
+.led-clock strong { font-size: clamp(30px, 4.6vw, 48px); }
+.tt-service-name { font-size: clamp(19px, 2.5vw, 28px); font-weight: 850; margin: 0 0 8px; color: var(--p); }
+.tt-service-name.taxi { color: #138e8a; }
+.tt-col header { background: #0b5ec7; min-height: 68px; }
+.tt-col.taxi header { background: #138e8a; }
+.tt-stop-label { display: block; font-size: clamp(12px,1.4vw,17px); font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
+.tt-row.heading { font-size: clamp(16px, 2vw, 20px); }
+.tt-service-wrap { min-width: 0; }
+@media (max-width:759px) {
+ .tt-service-name { font-size: clamp(15px, 4vw, 19px); line-height: 1.35; }
+ .tt-stop-label { font-size: 12px; }
+ .tt-col header { min-height: 58px; }
+ .tt-row.heading { font-size: 15px; }
+}
+
+/* 指定修正：発・着は地名より小さく、既存デザインはそのまま */
+.tt-action { font-size: .7em; font-weight: 650; }
+.tt-row.heading .tt-stop-label { display: inline; font-size: 1em; font-weight: 850; }
+/* 運休便だけ赤文字。行背景と通常便の色は変更しない */
+.tt-cancel-text { color: #c8102e !important; }
+.tt-cancel-chip { grid-column: 1 / -1; color: #c8102e; font-weight: 850; font-size: 16px; }
+/* プレビューは運行情報と誤認されないように明示 */
+.tt-preview-note { padding: 10px 14px; border-left: 4px solid var(--p); background: var(--ps); font-weight: 700; }
+
+/* 周遊便のみ3列。空港アクセス便の既存2列UIは変更しない。 */
+.tt-flow.cruise-flow { grid-template-columns: minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr); gap: 3px; }
+.tt-flow.cruise-flow:has(> :only-child) { grid-template-columns: 1fr; }
+.tt-flow.cruise-flow .tt-time { font-size: clamp(18px,2vw,28px); }
+.tt-flow.cruise-flow .tt-stop-label { font-size: clamp(12px,1.4vw,16px); }
+.tt-official-warning { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:12px 0 20px; padding:14px 18px; background:var(--ps); border-left:5px solid var(--p); font-weight:750; }
+@media(max-width:700px) { .tt-flow.cruise-flow { overflow-x:auto; grid-template-columns: minmax(145px,1fr) 12px minmax(145px,1fr) 12px minmax(145px,1fr); } }
+
+.cruise-friday { margin-top:24px; }
+.cruise-friday h3 { color:var(--p); }
+.tt-flow.cruise-flow.single { grid-template-columns:1fr; }
+
+/* V13: 上部のLED掲示板を1つに統合。既存の2枠に周遊便2枠を追加。 */
+@media(min-width:760px) { .led-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.cruise-all-details { margin-top:18px; border:1px solid var(--b); background:var(--s); padding:12px 16px; border-radius:4px; }
+.cruise-all-details summary { cursor:pointer; font-weight:800; color:var(--p); min-height:44px; display:list-item; padding:8px 0; }
+.cruise-all-details[open] summary { border-bottom:1px solid var(--b); margin-bottom:12px; }
+
+/* 展開欄は上の時刻表と同じカードUIを使う。 */
+.cruise-all-group { margin: 18px 0 30px; }
+.cruise-all-group > h3 { margin: 0 0 14px; padding-left: 10px; border-left: 4px solid var(--p); color: var(--t); }
+.cruise-all-group .tt-row.next { background: var(--s); border-left: 0; }
+.cruise-all-group .tt-chip { display: none; }
+.cruise-all-details summary { font-size: clamp(17px,2vw,21px); padding: 14px 10px; background: var(--ps); border-radius: 4px; }
+.cruise-all-details summary::marker { color: var(--p); }
+
+/* Static timetable notes: shown only when a note is configured. */
+.cruise-all-group .tt-note { grid-column:1/-1; font-size:12px; text-align:left; padding:4px 8px; color:var(--t); }
+
+/* Keep the full timetable columns compact and equal in width to the cruise cards. */
+.cruise-all-details .cruise-all-group .tt-flow.static-flow { width:100%; max-width:none; margin-inline:0; }
+.cruise-all-details .cruise-all-group .tt-flow.static-flow:not(.single) { grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr); }
+@media(max-width:700px) { .cruise-all-details .cruise-all-group .tt-flow.static-flow:not(.single) { grid-template-columns:minmax(145px,1fr) 12px minmax(145px,1fr); } }
