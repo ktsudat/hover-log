@@ -5,6 +5,12 @@
  * 設定なし・運休のホーバー便に対応するタクシーも非表示・運休表示します。
  * ===================================================================== */
 const TAXI_DATA = {
+  // ホーバー本体とは独立した適用期間。日付は既存の冬季設定を引き継いだ初期値です。
+  // 改正時は新しいdiagramを追加し、calendarに新しい期間を登録してください。
+  // 適用期間が重なる場合はpriorityが高いものを優先します。
+  calendar: [
+    { id: 'taxi_winter_2026', name: '2026冬季タクシーダイヤ', validFrom: '2026-11-01', validTo: '2027-02-28', priority: 1, diagram: 'supplied_example' }
+  ],
   diagrams: {
     supplied_example: {
       taxi_to_nishioita: [

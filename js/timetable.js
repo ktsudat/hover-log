@@ -22,11 +22,29 @@ function applicableRule(date) {
   const type = D.holidays.includes(date)||day===0?'sunhol':day===6?'sat':'weekday';
   return D.calendar.map((r,i)=>({...r,i})).filter(r=>r.validFrom<=date&&date<=r.validTo&&(!r.match?.dates||r.match.dates.includes(date))&&(!r.match?.weekdays||r.match.weekdays.includes(day))&&(!r.match?.dayTypes||r.match.dayTypes.includes(type))).sort((a,b)=>(b.priority||0)-(a.priority||0)||b.validFrom.localeCompare(a.validFrom)||b.i-a.i)[0]||null;
 }
-function rowsFor(rule,key) {
-  if (!rule || rule.diagram === 'none') return [];
-  if (key.startsWith('taxi')) return TAXI_DATA.diagrams[rule.diagram]?.[key] || [];
-  return D.diagrams[rule.diagram]?.services?.[key] || [];
-}
+  // ホーバーとタクシーは異なる改正日を持つため、適用規則を別々に選択する。
+  function taxiRule(date) {
+    const calendar = TAXI_DATA.calendar || [];
+    const day = new Date(date+'T12:00:00Z').getUTCDay();
+    const type = D.holidays.includes(date) || day===0 ? 'sunhol' : day===6 ? 'sat' : 'weekday';
+    return calendar.map((r,i)=>({...r,i}))
+      .filter(r=>r.validFrom<=date && date<=r.validTo &&
+        (!r.match?.dates || r.match.dates.includes(date)) &&
+        (!r.match?.weekdays || r.match.weekdays.includes(day)) &&
+        (!r.match?.dayTypes || r.match.dayTypes.includes(type)))
+      .sort((a,b)=>(b.priority||0)-(a.priority||0) || b.validFrom.localeCompare(a.validFrom) || b.i-a.i)[0] || null;
+  }
+  function rowsFor(rule,key,tRule) {
+    if (key.startsWith('taxi')) {
+      if (!tRule || tRule.diagram==='none') return [];
+      return TAXI_DATA.diagrams[tRule.diagram]?.[key] || [];
+    }
+    if (!rule || rule.diagram==='none') return [];
+    return D.diagrams[rule.diagram]?.services?.[key] || [];
+  }
+  function nextHoverId(rule, hoverKey, now) {
+    return rowsFor(rule,hoverKey).find(r=>toMinutes(r.dep)>=toMinutes(now.time) && !isCancelled(r) && !isNotScheduled(r))?.flightId || null;
+  }
 // 運用番号は末尾の枝番だけ除去。例: 1A-1 -> 1A。1A と 10A を誤照合しない。
 function parentFlightId(row) {
   return row.hoverFlightId || String(row.flightId || '').replace(/-\d+$/, '');
@@ -52,23 +70,34 @@ function led(key,title,id,rule,now) {
   }
   document.getElementById(id).innerHTML = html;
 }
-function column(key,title,from,to,rule,now) {
-  const taxi=key.startsWith('taxi'),rows=rowsFor(rule,key).filter(r=>!isNotScheduled(r));
-  const next=rows.findIndex(r=>toMinutes(r.dep)>=toMinutes(now.time)&&!isCancelled(r)&&!isNotScheduled(r));
-  let html=`<div class="tt-service-wrap"><h2 class="tt-service-name ${taxi?'taxi':''}">${taxi?'ホーバータクシー':'ホーバークラフト'}</h2>`+
-    `<section class="tt-col ${taxi?'taxi':''}"><header><strong>${escapeText(title)}</strong></header>`+
-    `<div class="tt-row heading"><span><span class="tt-stop-label">${escapeText(from)}</span> <small class="tt-action">発</small></span><span><span class="tt-stop-label">${escapeText(to)}</span> <small class="tt-action">着</small></span></div>`;
-  if (!rule || rule.diagram==='none' || !rows.length) html += `<div class="tt-empty">${!rule?'ダイヤの適用期間が未設定です':rule.diagram==='none'?'本日は運休です':'本日の運行はありません'}</div>`;
-  rows.forEach((r,i)=>{
-    const cancel=isCancelled(r);
-    html += `<div class="tt-row ${!cancel&&i===next?'next':''} ${toMinutes(r.dep)<toMinutes(now.time)?'past':''}">`+
-      (!cancel&&i===next?'<span class="tt-chip">次発</span>':'')+
-      `<span class="tt-time ${cancel?'tt-cancel-text':''}">${escapeText(r.dep)}</span><span class="tt-time tt-arr ${cancel?'tt-cancel-text':''}">${escapeText(r.arr)}</span>`+
-      (cancel?'<span class="tt-cancel-chip">運休</span>':'')+
-      (r.note?`<span class="tt-note">${escapeText(r.note)}</span>`:'')+'</div>';
-  });
-  return html+'</section></div>';
-}
+  function column(key,title,from,to,rule,now,tRule) {
+    const taxi=key.startsWith('taxi');
+    const activeRule=taxi?tRule:rule;
+    // タクシーはホーバーの「次発」に対応する便だけを次発扱いする。
+    // 空港行のタクシーが既に発車済みなら、過去の便を次発と表示しない。
+    const hoverKey=key==='taxi_to_nishioita'?'hover_to_airport':'hover_to_nishioita';
+    const linkedId=taxi?nextHoverId(rule,hoverKey,now):null;
+    const rows=rowsFor(rule,key,tRule).filter(r=>!isNotScheduled(r) && (!taxi || (rule && rule.diagram!=='none' &&
+      rowsFor(rule,hoverKey).some(h=>h.flightId===parentFlightId(r) && !isNotScheduled(h)))));
+    const next=taxi?rows.findIndex(r=>linkedId && parentFlightId(r)===linkedId && toMinutes(r.dep)>=toMinutes(now.time) && !isCancelled(r)):
+      rows.findIndex(r=>toMinutes(r.dep)>=toMinutes(now.time)&&!isCancelled(r));
+    let html=`<div class="tt-service-wrap"><h2 class="tt-service-name ${taxi?'taxi':''}">${taxi?'ホーバータクシー':'ホーバークラフト'}</h2>`+
+      `<section class="tt-col ${taxi?'taxi':''}"><header><strong>${escapeText(title)}</strong></header>`+
+      `<div class="tt-row heading"><span><span class="tt-stop-label">${escapeText(from)}</span> <small class="tt-action">発</small></span><span><span class="tt-stop-label">${escapeText(to)}</span> <small class="tt-action">着</small></span></div>`;
+    if (!activeRule || activeRule.diagram==='none' || !rows.length) html += `<div class="tt-empty">${!activeRule?'ダイヤの適用期間が未設定です':activeRule.diagram==='none'?'本日は運休です':'本日の運行はありません'}</div>`;
+    rows.forEach((r,i)=>{
+      const cancel=isCancelled(r);
+      html += `<div class="tt-row ${!cancel&&i===next?'next':''} ${toMinutes(r.dep)<toMinutes(now.time)?'past':''}">`+
+        (!cancel&&i===next?'<span class="tt-chip">次発</span>':'')+
+        `<span class="tt-time ${cancel?'tt-cancel-text':''}">${escapeText(r.dep)}</span><span class="tt-time tt-arr ${cancel?'tt-cancel-text':''}">${escapeText(r.arr)}</span>`+
+        (cancel?'<span class="tt-cancel-chip">運休</span>':'')+
+        (r.note?`<span class="tt-note">${escapeText(r.note)}</span>`:'')+'</div>';
+    });
+    if (taxi && activeRule && activeRule.diagram!=='none' && rows.length && next<0 && linkedId) {
+      html += '<div class="tt-empty">ホーバー次発便に接続するタクシーの次発案内はありません</div>';
+    }
+    return html+'</section></div>';
+  }
 // 周遊便は実際に登録された運航日だけ表示。未登録の日は運航なし。
 function cruiseRows(rows, date) {
   const day = new Date(date+'T12:00:00Z').getUTCDay();
@@ -122,7 +151,7 @@ function renderCruise(rule, now) {
   flow.innerHTML=cols.map(([title,from,to,items],i)=>(i?'<div class="tt-arrow" aria-hidden="true">▶</div>':'')+cruiseColumn(items,title,from,to,now)).join('');
 }
 function render() {
-  const now=nowJST(),rule=applicableRule(now.date),date=new Date(now.date+'T12:00:00Z');
+  const now=nowJST(),rule=applicableRule(now.date),tRule=taxiRule(now.date),date=new Date(now.date+'T12:00:00Z');
   document.getElementById('tt-date').textContent=`${date.getUTCMonth()+1}月${date.getUTCDate()}日(${['日','月','火','水','木','金','土'][date.getUTCDay()]})`;
   document.getElementById('tt-clock').textContent=now.time+':'+now.second;
   renderCruise(rule,now);
@@ -134,7 +163,7 @@ function render() {
   const cols=direction==='airport'?[['taxi_to_nishioita','西大分ターミナル行',s.city,s.nishioita],['hover_to_airport','大分空港行',s.nishioita,s.airport]]:[['hover_to_nishioita','西大分ターミナル行',s.airport,s.nishioita],['taxi_from_nishioita','大分駅南口行',s.nishioita,s.city]];
   const shown=D.display.showTaxi===false?cols.filter(c=>c[0].startsWith('hover')):cols;
   const flow=document.getElementById('tt-flow');flow.classList.toggle('single',shown.length===1);
-  flow.innerHTML=shown.map((c,i)=>(i?'<div class="tt-arrow" aria-hidden="true">▶</div>':'')+column(...c,rule,now)).join('');
+  flow.innerHTML=shown.map((c,i)=>(i?'<div class="tt-arrow" aria-hidden="true">▶</div>':'')+column(...c,rule,now,tRule)).join('');
   const status=document.getElementById('status-message');
   if (status) status.textContent=statusError?'運行記録APIに接続できません。運休情報は未確認です。':statusData?'非公式運行記録と照合した情報です。':'運休情報を確認しています…';
 }
@@ -196,5 +225,20 @@ function renderAllCruise() {
       group.append(flow);root.append(group);
     });
   });
+    // 独立改正されたタクシーのダイヤも全便展開から確認できるようにする。
+    Object.keys(TAXI_DATA.diagrams).filter(id=>!diagrams.includes(id)).forEach(id=>{
+      const taxi=TAXI_DATA.diagrams[id];
+      const heading=document.createElement('h3');
+      heading.textContent='ホーバータクシー登録ダイヤ：'+id;
+      root.append(heading);
+      for(const [title,from,to,rows] of [
+        ['大分駅南口 → 西大分ターミナル','大分駅南口','西大分ターミナル',taxi.taxi_to_nishioita],
+        ['西大分ターミナル → 大分駅南口','西大分ターミナル','大分駅南口',taxi.taxi_from_nishioita]
+      ]) {
+        const group=document.createElement('section');group.className='cruise-all-group';
+        group.innerHTML=staticColumn(rows,'ホーバータクシー',from,to);
+        root.append(group);
+      }
+    });
 }
 renderAllCruise();
