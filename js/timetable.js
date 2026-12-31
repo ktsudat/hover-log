@@ -11,6 +11,11 @@ let statusData = null;
 let statusError = '';
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toMinutes = time => Number(time.slice(0,2))*60+Number(time.slice(3,5));
+  // 元日は毎年祝日。その他の祝日は登録リストまたは運航記録APIを参照する。
+  function isHoliday(date) {
+    return date.slice(5)==='01-01' || D.holidays.includes(date) ||
+      (statusData?.date===date && statusData?.holiday?.isHoliday===true);
+  }
 function nowJST() {
   if (fixed) return {date:query.get('date'),time:query.get('time'),second:'00'};
   const v = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
@@ -19,14 +24,14 @@ function nowJST() {
 function applicableRule(date) {
   if (preview && !D.calendar.length && D.diagrams.supplied_example) return {name:'確認用プレビュー',diagram:'supplied_example',validFrom:'未設定',validTo:'未設定',preview:true};
   const day = new Date(date+'T12:00:00Z').getUTCDay();
-  const type = D.holidays.includes(date)||day===0?'sunhol':day===6?'sat':'weekday';
+  const type = isHoliday(date)||day===0?'sunhol':day===6?'sat':'weekday';
   return D.calendar.map((r,i)=>({...r,i})).filter(r=>r.validFrom<=date&&date<=r.validTo&&(!r.match?.dates||r.match.dates.includes(date))&&(!r.match?.weekdays||r.match.weekdays.includes(day))&&(!r.match?.dayTypes||r.match.dayTypes.includes(type))).sort((a,b)=>(b.priority||0)-(a.priority||0)||b.validFrom.localeCompare(a.validFrom)||b.i-a.i)[0]||null;
 }
   // ホーバーとタクシーは異なる改正日を持つため、適用規則を別々に選択する。
   function taxiRule(date) {
     const calendar = TAXI_DATA.calendar || [];
     const day = new Date(date+'T12:00:00Z').getUTCDay();
-    const type = D.holidays.includes(date) || day===0 ? 'sunhol' : day===6 ? 'sat' : 'weekday';
+    const type = isHoliday(date) || day===0 ? 'sunhol' : day===6 ? 'sat' : 'weekday';
     return calendar.map((r,i)=>({...r,i}))
       .filter(r=>r.validFrom<=date && date<=r.validTo &&
         (!r.match?.dates || r.match.dates.includes(date)) &&
@@ -101,8 +106,7 @@ function led(key,title,id,rule,now) {
 // 周遊便は実際に登録された運航日だけ表示。未登録の日は運航なし。
 function cruiseRows(rows, date) {
   const day = new Date(date+'T12:00:00Z').getUTCDay();
-  const sheetHoliday = statusData?.date === date && statusData?.holiday?.isHoliday === true;
-  const type = D.holidays.includes(date) || sheetHoliday || day===0 ? 'sunhol' : day===6 ? 'sat' : 'weekday';
+  const type = isHoliday(date) || day===0 ? 'sunhol' : day===6 ? 'sat' : 'weekday';
   return (rows || []).filter(r => {
     // Explicit calendar condition required. Unspecified cruise service is not assumed daily.
     if (!Array.isArray(r.days) && !Array.isArray(r.dayTypes) && !Array.isArray(r.dates)) return false;
